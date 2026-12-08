@@ -213,26 +213,6 @@ function createRoadsideLoopUri(density: number): string {
   return encodeWavDataUri(out, sr);
 }
 
-function createPlaceholderMusicLoopUri(): string {
-  const sr = 22050;
-  const len = sr * 2; // 2-second 120 BPM rhythmic groove placeholder
-  const out = new Float32Array(len);
-  const notes = [110, 146.83, 164.81, 130.81];
-  for (let i = 0; i < len; i += 1) {
-    const t = i / sr;
-    const beat = Math.floor(t * 2) % notes.length;
-    const beatFrac = (t * 2) % 1;
-    const bassEnv = Math.exp(-beatFrac * 4.5);
-    const kickEnv = Math.exp(-((t * 2) % 0.5) * 20);
-    const hatEnv = Math.exp(-((t * 4) % 0.25) * 32);
-    const bass = Math.sin(2 * Math.PI * notes[beat] * t) * bassEnv * 0.42;
-    const kick = Math.sin(2 * Math.PI * 64 * t) * kickEnv * 0.38;
-    const shaker = (Math.random() * 2 - 1) * hatEnv * 0.14;
-    out[i] = Math.tanh(bass + kick + shaker) * 0.72;
-  }
-  return encodeWavDataUri(out, sr);
-}
-
 function createChatterLoopUri(): string {
   const sr = 22050;
   const len = sr * 2; // 2-second layered vocal-formant cabin murmur
@@ -296,13 +276,13 @@ export const SOUND_ASSETS: Record<SoundId, SoundAssetMeta> = {
   bgMusic: {
     id: 'bgMusic',
     category: 'music',
-    label: 'Background groove placeholder (awaiting final licensed Nigerian soundtrack)',
-    licence: 'Placeholder groove (replace with licensed /audio/music/ph-bus-groove.mp3)',
-    isPlaceholder: true,
+    label: 'Kumasi Groove — West African percussion instrumental (Kevin MacLeod)',
+    licence: 'Licensed under Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/)',
+    isPlaceholder: false,
     loop: true,
-    volume: 0.38,
-    recordedPath: '/audio/music/ph-bus-groove.mp3',
-    getSrc: createPlaceholderMusicLoopUri,
+    volume: 0.34,
+    recordedPath: '/audio/music/kumasi-groove.mp3',
+    getSrc: () => '/audio/music/kumasi-groove.mp3',
   },
   // ambience/
   roadsideAmbience: {

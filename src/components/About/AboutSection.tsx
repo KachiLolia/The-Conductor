@@ -30,6 +30,10 @@ const REFERENCES = [
     label: 'Lusion Case Study (Awwwards)',
     url: 'https://www.awwwards.com/case-study-for-lusion-by-lusion-winner-of-site-of-the-month-may.html',
   },
+  {
+    label: 'Music: "Kumasi Groove" by Kevin MacLeod (incompetech.com) · CC BY 4.0',
+    url: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100180',
+  },
 ];
 
 export function AboutSection() {
